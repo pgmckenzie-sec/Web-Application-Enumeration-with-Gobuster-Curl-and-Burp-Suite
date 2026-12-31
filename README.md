@@ -56,22 +56,4 @@ HTTP/1.1 302 Found
 Location: index.php
 ```
 
-ID	Finding	Evidence	Assessment
-F-01	PHP-related configuration text publicly retrievable	`/dvwa/php.ini`, HTTP 200, 148-byte plain-text response	Information disclosure confirmed; impact limited by unknown effective settings
-F-02	Directory listing enabled	`/dvwa/config/`, HTTP 200, visible `config.inc.php`	File-name / application structure disclosure confirmed
-O-01	PHP config source not visibly disclosed	`/dvwa/config/config.inc.php`, HTTP 200, zero-length response	No source disclosure demonstrated
-O-02	Login redirect	POST to `/dvwa/login.php` returned 302 to `index.php`	Expected workflow observation
-Severity: F-01 and F-02 are provisionally Low in this controlled training environment. A production rating would require assessing exposure, contents, authentication, and business impact. No exploitation or compromise is claimed.
-Recommendations
-Disable directory indexes in Apache (`Options -Indexes`) for production web roots.
-Keep configuration and backup files outside publicly served directories; deny direct HTTP access to sensitive file patterns.
-Verify effective PHP settings on the server; do not infer active configuration from a downloadable text file.
-Minimize version disclosure and patch unsupported Apache/PHP installations in real deployments.
-Use HTTPS and appropriate session-cookie protections for production authentication flows.
-Keep intentionally vulnerable DVWA isolated from untrusted networks.
-Lessons Learned
-Differentiate HTTP status codes from proof of exploitability.
-Validate scanner findings with focused `curl` requests.
-Recognize that a PHP endpoint returning 200 and zero bytes does not expose source code.
-Trace POST login requests and 302 redirects in Burp Suite.
-Preserve evidence without publishing credentials or session identifiers.
+
