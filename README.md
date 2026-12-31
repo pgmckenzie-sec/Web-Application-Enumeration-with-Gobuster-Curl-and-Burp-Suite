@@ -55,8 +55,7 @@ In Proxy > HTTP history, inspected the response:
 HTTP/1.1 302 Found
 Location: index.php
 ```
-This is a redirect after successful login, not itself a security finding. Do not publish captured passwords, `PHPSESSID`, or other cookie values.
-Findings and Assessment
+
 ID	Finding	Evidence	Assessment
 F-01	PHP-related configuration text publicly retrievable	`/dvwa/php.ini`, HTTP 200, 148-byte plain-text response	Information disclosure confirmed; impact limited by unknown effective settings
 F-02	Directory listing enabled	`/dvwa/config/`, HTTP 200, visible `config.inc.php`	File-name / application structure disclosure confirmed
